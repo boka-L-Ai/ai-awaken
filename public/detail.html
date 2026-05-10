@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模板详情 - AI觉醒派</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .detail-hero {
+            padding-top: 100px;
+            padding-bottom: var(--spacing-2xl);
+            background: white;
+        }
+
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: var(--spacing-2xl);
+            align-items: start;
+        }
+
+        .detail-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .detail-image {
+            width: 100%;
+            height: auto;
+        }
+
+        .detail-info {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 100px;
+        }
+
+        .detail-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .detail-description {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .detail-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .detail-btn {
+            width: 100%;
+            padding: var(--spacing-md);
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .detail-btn-primary {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            border: none;
+        }
+
+        .detail-btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .detail-btn-favorite {
+            background: white;
+            color: var(--color-text-secondary);
+            border: 2px solid var(--color-border);
+        }
+
+        .detail-btn-favorite:hover {
+            border-color: #EF4444;
+            color: #EF4444;
+        }
+
+        .detail-btn-favorite.active {
+            background: #FEE2E2;
+            border-color: #EF4444;
+            color: #EF4444;
+        }
+
+        .detail-features {
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-xl);
+            border-top: 1px solid var(--color-border-light);
+        }
+
+        .detail-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .detail-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-bg-secondary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .detail-feature-content h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .detail-feature-content p {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+        }
+
+        .related-section {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        .related-header {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+            padding: var(--spacing-sm) var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .back-button:hover {
+            color: var(--color-primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        @media (max-width: 968px) {
+            .detail-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-info {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="/" class="logo">
+                    <span class="logo-icon">🧠</span>
+                    <span class="logo-text">AI觉醒派</span>
+                </a>
+                <div class="nav-links" id="navLinks">
+                    <a href="/" class="nav-link">首页</a>
+                    <a href="/templates.html" class="nav-link active">模板库</a>
+                    <div id="authButtons">
+                        <a href="/login.html" class="nav-link">登录</a>
+                        <a href="/register.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 14px;">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Detail Hero -->
+    <section class="detail-hero">
+        <div class="container">
+            <a href="/templates.html" class="back-button">
+                <span>←</span>
+                <span>返回模板库</span>
+            </a>
+            <div class="detail-container">
+                <div class="detail-image-wrapper">
+                    <img src="" alt="" class="detail-image" id="detailImage">
+                </div>
+                <div class="detail-info">
+                    <h1 class="detail-title" id="detailTitle">加载中...</h1>
+                    <div class="detail-tags" id="detailTags">
+                        <!-- Tags will be loaded -->
+                    </div>
+                    <p class="detail-description" id="detailDescription">
+                        <!-- Description will be loaded -->
+                    </p>
+                    <div class="detail-actions">
+                        <button class="detail-btn detail-btn-primary" onclick="useTemplate()">
+                            立即使用
+                        </button>
+                        <button class="detail-btn detail-btn-favorite" id="favoriteBtn" onclick="toggleFavorite()">
+                            ❤️ 收藏模板
+                        </button>
+                    </div>
+                    <div class="detail-features">
+                        <div class="detail-feature">
+                            <div class="detail-feature-icon">🎨</div>
+                            <div class="detail-feature-content">
+                                <h4>专业设计</h4>
+                                <p>精心设计，视觉出众</p>
+                            </div>
+                        </div>
+                        <div class="detail-feature">
+                            <div class="detail-feature-icon">⚡</div>
+                            <div class="detail-feature-content">
+                                <h4>即用即得</h4>
+                                <p>无需修改，直接使用</p>
+                            </div>
+                        </div>
+                        <div class="detail-feature">
+                            <div class="detail-feature-icon">📱</div>
+                            <div class="detail-feature-content">
+                                <h4>多端适配</h4>
+                                <p>完美适配各种场景</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Templates -->
+    <section class="related-section" style="background: var(--color-bg-secondary);">
+        <div class="container">
+            <div class="related-header">
+                <h2 class="section-title">相关推荐</h2>
+                <p class="section-description">更多同类模板供你选择</p>
+            </div>
+            <div class="template-grid" id="relatedGrid">
+                <!-- Related templates will be loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">专业设计</h3>
+                    <p class="feature-description">精心设计的视觉模板，提升内容品质</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">即用即得</h3>
+                    <p class="feature-description">无需设计基础，直接使用省时省力</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">AI智能</h3>
+                    <p class="feature-description">AI技术赋能，快速生成专属内容</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">多端适配</h3>
+                    <p class="feature-description">完美适配各种设备和平台</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">🧠 AI觉醒派</span>
+                    <p class="footer-tagline">探索AI与人类协作的无限可能</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-title">产品</h4>
+                        <a href="/templates.html" class="footer-link">模板库</a>
+                        <a href="/templates.html" class="footer-link">AI图解</a>
+                        <a href="/templates.html" class="footer-link">企业版</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-title">支持</h4>
+                        <a href="#" class="footer-link">帮助中心</a>
+                        <a href="#" class="footer-link">使用文档</a>
+                        <a href="#" class="footer-link">联系我们</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-title">关于</h4>
+                        <a href="#" class="footer-link">关于我们</a>
+                        <a href="#" class="footer-link">加入我们</a>
+                        <a href="#" class="footer-link">更新日志</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 AI觉醒派. 让思考更清晰，让创作更简单.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const API_BASE = '/api';
+        let currentTemplate = null;
+        let isFavorited = false;
+
+        // Check authentication status
+        function updateAuthStatus() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            const authButtons = document.getElementById('authButtons');
+
+            if (token && user) {
+                const userData = JSON.parse(user);
+                authButtons.innerHTML = `
+                    <a href="/dashboard.html" class="nav-link">个人中心</a>
+                    <a href="/dashboard.html" class="nav-link" style="color: var(--color-primary);">${userData.username}</a>
+                    <button onclick="logout()" class="btn" style="padding: 8px 20px; font-size: 14px; background: var(--color-bg-tertiary); color: var(--color-text-secondary);">退出</button>
+                `;
+            }
+        }
+
+        function logout() {
+            if (!confirm('确定要退出登录吗？')) return;
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.reload();
+        }
+
+        // Load template detail
+        async function loadTemplateDetail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const templateId = urlParams.get('id');
+
+            if (!templateId) {
+                window.location.href = '/templates.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/templates/${templateId}`);
+                const data = await response.json();
+
+                currentTemplate = data.template;
+                document.title = `${data.template.title} - AI觉醒派`;
+
+                // Update detail info
+                document.getElementById('detailImage').src = data.template.image;
+                document.getElementById('detailImage').alt = data.template.title;
+                document.getElementById('detailTitle').textContent = data.template.title;
+                document.getElementById('detailDescription').textContent = data.template.description;
+
+                // Render tags
+                const tagsHtml = data.template.tags.map(tag => 
+                    `<span class="template-tag">${tag}</span>`
+                ).join('');
+                document.getElementById('detailTags').innerHTML = tagsHtml;
+
+                // Load related templates
+                renderRelatedTemplates(data.relatedTemplates);
+
+                // Check if favorited
+                checkFavoriteStatus(templateId);
+
+            } catch (error) {
+                console.error('加载模板详情失败:', error);
+                alert('加载失败，请重试');
+                window.location.href = '/templates.html';
+            }
+        }
+
+        // Check favorite status
+        async function checkFavoriteStatus(templateId) {
+            const token = localStorage.getItem('token');
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/users/favorites`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    isFavorited = data.favorites.some(f => f.id === parseInt(templateId));
+                    updateFavoriteButton();
+                }
+            } catch (error) {
+                console.error('检查收藏状态失败:', error);
+            }
+        }
+
+        // Update favorite button
+        function updateFavoriteButton() {
+            const btn = document.getElementById('favoriteBtn');
+            if (isFavorited) {
+                btn.classList.add('active');
+                btn.innerHTML = '❤️ 已收藏';
+            } else {
+                btn.classList.remove('active');
+                btn.innerHTML = '🤍 收藏模板';
+            }
+        }
+
+        // Toggle favorite
+        async function toggleFavorite() {
+            const token = localStorage.getItem('token');
+            
+            if (!token) {
+                if (confirm('请先登录后再收藏模板，是否前往登录？')) {
+                    window.location.href = '/login.html';
+                }
+                return;
+            }
+
+            try {
+                let response;
+
+                if (isFavorited) {
+                    response = await fetch(`${API_BASE}/users/favorites/${currentTemplate.id}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+                } else {
+                    response = await fetch(`${API_BASE}/users/favorites/${currentTemplate.id}`, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+                }
+
+                if (response.ok) {
+                    isFavorited = !isFavorited;
+                    updateFavoriteButton();
+                } else {
+                    const data = await response.json();
+                    alert(data.error || '操作失败');
+                }
+            } catch (error) {
+                console.error('收藏操作失败:', error);
+                alert('操作失败，请重试');
+            }
+        }
+
+        // Use template
+        function useTemplate() {
+            const token = localStorage.getItem('token');
+            
+            if (!token) {
+                if (confirm('请先登录后使用模板，是否前往登录？')) {
+                    window.location.href = '/login.html';
+                }
+                return;
+            }
+
+            alert('模板使用功能开发中，敬请期待！');
+        }
+
+        // Render related templates
+        function renderRelatedTemplates(templates) {
+            const grid = document.getElementById('relatedGrid');
+
+            if (!templates || templates.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: var(--color-text-secondary); grid-column: 1 / -1;">暂无相关模板</p>';
+                return;
+            }
+
+            grid.innerHTML = templates.map(template => `
+                <div class="template-card" onclick="window.location.href='/detail.html?id=${template.id}'">
+                    <div class="template-image">
+                        <img src="${template.image}" alt="${template.title}" loading="lazy">
+                        ${template.is_featured ? '<span class="template-badge">精选</span>' : ''}
+                    </div>
+                    <div class="template-content">
+                        <h3 class="template-title">${template.title}</h3>
+                        <div class="template-tags">
+                            ${template.tags.map(tag => `<span class="template-tag">${tag}</span>`).join('')}
+                        </div>
+                        <p class="template-description">${template.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthStatus();
+            loadTemplateDetail();
+        });
+    </script>
+</body>
+</html>

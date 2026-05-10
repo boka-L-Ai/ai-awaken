@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模板库 - AI觉醒派</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .page-header {
+            padding-top: 100px;
+            padding-bottom: var(--spacing-2xl);
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.1) 0%, 
+                rgba(139, 92, 246, 0.1) 100%);
+            text-align: center;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: var(--spacing-xl) auto 0;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-xl);
+            padding-left: 3rem;
+            font-size: 1rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-full);
+            background: white;
+            transition: all var(--transition-fast);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.25rem;
+        }
+
+        .filters-container {
+            background: white;
+            padding: var(--spacing-lg) 0;
+            border-bottom: 1px solid var(--color-border-light);
+            position: sticky;
+            top: 60px;
+            z-index: 100;
+        }
+
+        .filters-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--spacing-xl);
+            flex-wrap: wrap;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: var(--spacing-sm);
+            overflow-x: auto;
+            padding-bottom: var(--spacing-sm);
+        }
+
+        .filter-btn {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            background: var(--color-bg-tertiary);
+            border-color: var(--color-text-tertiary);
+        }
+
+        .filter-btn.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .results-count {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+        }
+
+        .templates-section {
+            background: var(--color-bg-secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="/" class="logo">
+                    <span class="logo-icon">🧠</span>
+                    <span class="logo-text">AI觉醒派</span>
+                </a>
+                <div class="nav-links" id="navLinks">
+                    <a href="/" class="nav-link">首页</a>
+                    <a href="/templates.html" class="nav-link active">模板库</a>
+                    <div id="authButtons">
+                        <a href="/login.html" class="nav-link">登录</a>
+                        <a href="/register.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 14px;">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="section-title">精选卡片模板</h1>
+            <p class="section-description">
+                海量精美模板，涵盖公众号卡片、PPT生成、学习卡片、读书笔记等多个场景，助力高效创作
+            </p>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput"
+                    placeholder="搜索模板..."
+                >
+            </div>
+        </div>
+    </header>
+
+    <!-- Filters -->
+    <div class="filters-container">
+        <div class="container">
+            <div class="filters-content">
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="business">商务办公</button>
+                    <button class="filter-btn" data-filter="tech">科技互联网</button>
+                    <button class="filter-btn" data-filter="education">教育培训</button>
+                    <button class="filter-btn" data-filter="creative">创意设计</button>
+                    <button class="filter-btn" data-filter="finance">金融理财</button>
+                    <button class="filter-btn" data-filter="lifestyle">生活娱乐</button>
+                </div>
+                <div class="results-count">
+                    共 <span id="templateCount">0</span> 个模板
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates Grid -->
+    <section class="section templates-section">
+        <div class="container">
+            <div class="template-grid" id="allTemplatesGrid">
+                <!-- Templates will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">🧠 AI觉醒派</span>
+                    <p class="footer-tagline">探索AI与人类协作的无限可能</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-title">产品</h4>
+                        <a href="/templates.html" class="footer-link">模板库</a>
+                        <a href="/templates.html" class="footer-link">AI图解</a>
+                        <a href="/templates.html" class="footer-link">企业版</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-title">支持</h4>
+                        <a href="#" class="footer-link">帮助中心</a>
+                        <a href="#" class="footer-link">使用文档</a>
+                        <a href="#" class="footer-link">联系我们</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-title">关于</h4>
+                        <a href="#" class="footer-link">关于我们</a>
+                        <a href="#" class="footer-link">加入我们</a>
+                        <a href="#" class="footer-link">更新日志</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 AI觉醒派. 让思考更清晰，让创作更简单.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const API_BASE = '/api';
+
+        // Check authentication status
+        function updateAuthStatus() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            const authButtons = document.getElementById('authButtons');
+
+            if (token && user) {
+                const userData = JSON.parse(user);
+                authButtons.innerHTML = `
+                    <a href="/dashboard.html" class="nav-link">个人中心</a>
+                    <a href="/dashboard.html" class="nav-link" style="color: var(--color-primary);">${userData.username}</a>
+                    <button onclick="logout()" class="btn" style="padding: 8px 20px; font-size: 14px; background: var(--color-bg-tertiary); color: var(--color-text-secondary);">退出</button>
+                `;
+            }
+        }
+
+        function logout() {
+            if (!confirm('确定要退出登录吗？')) return;
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.reload();
+        }
+
+        // Load templates
+        let allTemplates = [];
+
+        async function loadTemplates(filter = 'all', search = '') {
+            try {
+                let url = `${API_BASE}/templates`;
+                const params = new URLSearchParams();
+                
+                if (filter !== 'all') {
+                    params.append('category', filter);
+                }
+                if (search) {
+                    params.append('search', search);
+                }
+                
+                if (params.toString()) {
+                    url += '?' + params.toString();
+                }
+
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                allTemplates = data.templates;
+                document.getElementById('templateCount').textContent = allTemplates.length;
+                renderTemplates(allTemplates);
+            } catch (error) {
+                console.error('加载模板失败:', error);
+            }
+        }
+
+        // Render templates
+        function renderTemplates(templates) {
+            const grid = document.getElementById('allTemplatesGrid');
+
+            if (templates.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🔍</div>
+                        <h3 style="font-size: 1.5rem; color: var(--color-text-primary); margin-bottom: 0.5rem;">
+                            未找到相关模板
+                        </h3>
+                        <p style="color: var(--color-text-secondary);">
+                            试试其他关键词或筛选条件
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = templates.map(template => `
+                <div class="template-card" onclick="window.location.href='/detail.html?id=${template.id}'">
+                    <div class="template-image">
+                        <img src="${template.image}" alt="${template.title}" loading="lazy">
+                        ${template.is_featured ? '<span class="template-badge">精选</span>' : ''}
+                    </div>
+                    <div class="template-content">
+                        <h3 class="template-title">${template.title}</h3>
+                        <div class="template-tags">
+                            ${template.tags.map(tag => `<span class="template-tag">${tag}</span>`).join('')}
+                        </div>
+                        <p class="template-description">${template.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize filters
+        function initFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const searchInput = document.getElementById('searchInput');
+
+            // Check URL params
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category');
+
+            if (category) {
+                filterBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.filter === category) {
+                        btn.classList.add('active');
+                    }
+                });
+                loadTemplates(category);
+            } else {
+                loadTemplates();
+            }
+
+            // Filter click
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    loadTemplates(btn.dataset.filter, searchInput.value);
+                });
+            });
+
+            // Search
+            let searchTimeout;
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+                    loadTemplates(activeFilter, e.target.value);
+                }, 300);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthStatus();
+            initFilters();
+        });
+    </script>
+</body>
+</html>
